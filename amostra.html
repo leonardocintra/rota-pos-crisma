@@ -1,0 +1,1284 @@
+<!-- Design System -->
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Rota Segura - Lista de Presença</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#7073ff",
+            "surface-container": "#eceef0",
+            "tertiary": "#000000",
+            "primary-fixed": "#dae2fd",
+            "surface-container-highest": "#e0e3e5",
+            "primary": "#000000",
+            "on-secondary-fixed-variant": "#005236",
+            "outline": "#76777d",
+            "surface-container-low": "#f2f4f6",
+            "secondary-fixed": "#6ffbbe",
+            "primary-fixed-dim": "#bec6e0",
+            "primary-container": "#131b2e",
+            "secondary": "#006c49",
+            "inverse-surface": "#2d3133",
+            "tertiary-fixed": "#e1e0ff",
+            "on-secondary-fixed": "#002113",
+            "surface-bright": "#f7f9fb",
+            "on-primary": "#ffffff",
+            "on-surface": "#191c1e",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#c0c1ff",
+            "surface": "#f7f9fb",
+            "secondary-fixed-dim": "#4edea3",
+            "secondary-container": "#6cf8bb",
+            "on-background": "#191c1e",
+            "background": "#f7f9fb",
+            "inverse-primary": "#bec6e0",
+            "surface-dim": "#d8dadc",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "on-primary-container": "#7c839b",
+            "on-tertiary-fixed": "#07006c",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c6c6cd",
+            "on-primary-fixed-variant": "#3f465c",
+            "error-container": "#ffdad6",
+            "surface-tint": "#565e74",
+            "on-secondary-container": "#00714d",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "on-surface-variant": "#45464d",
+            "surface-variant": "#e0e3e5",
+            "tertiary-container": "#07006c",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "16px",
+            "md": "16px",
+            "margin-mobile": "20px",
+            "xl": "32px",
+            "margin-desktop": "40px",
+            "lg": "24px",
+            "xs": "4px",
+            "base": "8px",
+            "sm": "12px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen">
+  <!-- TopAppBar -->
+  <header
+    class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-mobile py-base">
+    <div class="flex items-center gap-sm">
+      <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+        <img alt="Foto do Perfil do Motorista" class="w-full h-full object-cover"
+          data-alt="A professional headshot of a friendly driver wearing a dark navy corporate uniform. The lighting is soft and natural, emphasizing trustworthiness and safety. Clean white background. High quality photography, modern corporate style."
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7Sz8nwk-lZNL3XRLNQmibHxtE5WPPQRzyfQx_Su_FZ3fsbTMCuCz-LiUzZTPlmTOxBgXpw_pDCgtg1wJujU6UMAUw4M7b6HsbOfC65aOE69NipXrGPqk_3ahn2yDExEkURA_6fNIWai2kpb-fHK17i4C2yNGYY9iBJz2S2ElGqXCnIE_pD57UWrWPV1cmTogAqPqQPyrq3kA-p5S3kwlJyYO_606tsz_UB_hoUjrSHJ2o4PQ0ZQIM0E1Q4ux1ovThTqHygm7qjPo" />
+      </div>
+      <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Rota Segura</h1>
+    </div>
+    <button
+      class="text-on-surface-variant hover:bg-surface-container transition-colors rounded-full p-2 flex items-center justify-center opacity-80 scale-95 transition-all">
+      <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+    </button>
+  </header>
+  <!-- Main Canvas -->
+  <main class="pt-[80px] pb-[180px] px-margin-mobile flex flex-col gap-xl max-w-2xl mx-auto">
+    <!-- Header Section -->
+    <div class="flex flex-col gap-xs mt-md">
+      <h2 class="font-headline-md text-headline-md text-on-surface">Sessão de Hoje</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant">Confirme o veículo e os passageiros antes de
+        iniciar o trajeto.</p>
+    </div>
+    <!-- Vehicle Selection Bento Grid -->
+    <section class="flex flex-col gap-sm">
+      <div class="flex justify-between items-end">
+        <h3 class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">Veículos
+          (Máx 2)</h3>
+        <span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-2 py-1 rounded-full">1
+          selecionado</span>
+      </div>
+      <div class="grid grid-cols-2 gap-md">
+        <!-- Selected Vehicle -->
+        <button
+          class="flex flex-col items-start gap-md p-md rounded-xl bg-primary-fixed border-2 border-primary text-left transition-all relative overflow-hidden group">
+          <div class="absolute top-0 right-0 p-sm text-primary">
+            <span class="material-symbols-outlined" data-icon="check_circle" data-weight="fill"
+              style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </div>
+          <div class="bg-primary text-on-primary p-2 rounded-lg">
+            <span class="material-symbols-outlined" data-icon="airport_shuttle">airport_shuttle</span>
+          </div>
+          <div>
+            <h4 class="font-body-md text-body-md font-semibold text-on-primary-fixed">Van Principal</h4>
+            <p class="font-label-sm text-label-sm text-on-primary-fixed-variant">Placa ABC-1234 • 12 Vagas
+            </p>
+          </div>
+        </button>
+        <!-- Unselected Vehicle -->
+        <button
+          class="flex flex-col items-start gap-md p-md rounded-xl bg-surface-container border border-outline-variant text-left hover:bg-surface-container-high transition-all group">
+          <div class="bg-surface text-on-surface-variant p-2 rounded-lg group-hover:text-primary transition-colors">
+            <span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+          </div>
+          <div>
+            <h4 class="font-body-md text-body-md font-semibold text-on-surface">Carro Apoio</h4>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Placa XYZ-9876 • 4 Vagas</p>
+          </div>
+        </button>
+      </div>
+    </section>
+    <!-- Attendance List -->
+    <section class="flex flex-col gap-sm">
+      <div class="flex justify-between items-center border-b border-surface-variant pb-xs">
+        <h3 class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">
+          Passageiros Cadastrados</h3>
+        <span class="font-label-sm text-label-sm text-on-surface-variant">3 de 4 confirmados</span>
+      </div>
+      <div class="flex flex-col gap-base">
+        <!-- Present Student 1 -->
+        <label
+          class="flex items-center gap-md p-md rounded-xl bg-surface border border-outline-variant shadow-sm cursor-pointer hover:bg-surface-container-low transition-colors relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-l-xl"></div>
+          <div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-surface-variant">
+            <img alt="Lucas Silva" class="w-full h-full object-cover"
+              data-alt="Portrait of a teenage boy with short brown hair, wearing a casual light grey hoodie. The lighting is bright and modern, creating a positive, safe, and friendly atmosphere. Studio setting with a solid white background."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLDQG3cp-aBwxmTbKP5y5mQWU4Y1uibuLfcCOQEsZA2shoTwdfFGIyJfyIMFjJnioqc21INZAL9TODF6WIYeYWwx81JxRrEM8QpxraT73NcYCUNvgcD6TT9trmugVBzFATfp_fDFiTDMPvi57vG0x-hiEhR5n7GBlRWTL4J4ZMdJLzk_cZgL_h1noKFQ6AbJHlkaRPKiiTZhsirZpP-wTX6RQsR_M4_7yIYRGFkjzetf8u_xatgS_xFbtqosQVb_IbzJ4zrm7bE7k" />
+          </div>
+          <div class="flex-1">
+            <h4 class="font-body-md text-body-md font-semibold text-on-surface">Lucas Silva</h4>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Embarque: Colégio Central</p>
+          </div>
+          <div
+            class="shrink-0 flex items-center justify-center w-6 h-6 rounded bg-primary border-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" data-icon="check" data-weight="fill"
+              style="font-variation-settings: 'FILL' 1;">check</span>
+          </div>
+        </label>
+        <!-- Present Student 2 -->
+        <label
+          class="flex items-center gap-md p-md rounded-xl bg-surface border border-outline-variant shadow-sm cursor-pointer hover:bg-surface-container-low transition-colors relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-l-xl"></div>
+          <div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-surface-variant">
+            <img alt="Mariana Costa" class="w-full h-full object-cover"
+              data-alt="Portrait of a teenage girl with long dark hair, wearing a clean white t-shirt and a subtle silver necklace. Smiling warmly. The lighting is bright and modern, conveying safety and reliability. Solid white background."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd5ctCFHxpa8MJgCmnVo2-LQaCEpU4_hILPN2YyWqIADNx_Y7S6E1HOQuOuzWgNrWe8kESw2DDxbHjPXzWIPO30q6IZm7m7-f4DsIuhvxj_gigyIWEw7gnvlDNbWL84DQRqpHQxCuCDV_9KgYtJIePSdWuSNU1_fGj2uqVfEvDmYKk37r0ushGM0xb9R-yNriH1l3InDq7Fsjj66vYOR1P8AzorooZ2fpLy0xcS7qXADNPIEk0TER4w4fW2rb98i-ELR-rrK6NdoE" />
+          </div>
+          <div class="flex-1">
+            <h4 class="font-body-md text-body-md font-semibold text-on-surface">Mariana Costa</h4>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Embarque: Residência</p>
+          </div>
+          <div
+            class="shrink-0 flex items-center justify-center w-6 h-6 rounded bg-primary border-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" data-icon="check" data-weight="fill"
+              style="font-variation-settings: 'FILL' 1;">check</span>
+          </div>
+        </label>
+        <!-- Present Student 3 -->
+        <label
+          class="flex items-center gap-md p-md rounded-xl bg-surface border border-outline-variant shadow-sm cursor-pointer hover:bg-surface-container-low transition-colors relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-l-xl"></div>
+          <div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-surface-variant">
+            <img alt="Pedro Santos" class="w-full h-full object-cover"
+              data-alt="Portrait of a teenage boy with curly hair and glasses, wearing a dark blue polo shirt. Confident and calm expression. Modern, bright lighting emphasizing a trustworthy and secure environment. Clean white background."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZxyAOcozK9n88wl69hnAf88KDN4LGL7BJLIBicglzeeMiNpEucKYw99tTnMkwvfWHjbUMsV2b-wv0qCXCg0LFFoqeGQ0q19HYRmkVbDdT9oPhInOmPukbE3gydjOqRJlXo0k6VQe_lYRHeZLbd4VF828Tez6I7QkXNtzXVxo0ovazANEXy1xiHQTWVe_nvHCni1IRBxOxsR3jO8O7xoum5eyMyGDoRTYnOJNZtv8zuHIc5mARUwVdy_Kodv5uW5CKpKBjyLzxgCI" />
+          </div>
+          <div class="flex-1">
+            <h4 class="font-body-md text-body-md font-semibold text-on-surface">Pedro Santos</h4>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Embarque: Clube Esportivo</p>
+          </div>
+          <div
+            class="shrink-0 flex items-center justify-center w-6 h-6 rounded bg-primary border-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" data-icon="check" data-weight="fill"
+              style="font-variation-settings: 'FILL' 1;">check</span>
+          </div>
+        </label>
+        <!-- Absent Student -->
+        <label
+          class="flex items-center gap-md p-md rounded-xl bg-surface-bright border border-outline-variant shadow-sm cursor-pointer hover:bg-surface-container transition-colors">
+          <div
+            class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-surface-variant opacity-60 grayscale">
+            <img alt="Ana Oliveira" class="w-full h-full object-cover"
+              data-alt="Portrait of a teenage girl with blonde hair in a ponytail, wearing a light blue denim jacket. Subtle, soft lighting. Solid white background. The image has a slightly muted tone."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCwWrjUUqeNtRfd7_3g6Fk-DMZwSKjujLh7JxOcu-kEnktryrYGQrWTJlb7u3mM17967F4iN2zmFW40efoQ_XtbLpwoz4ZffQpxUJ0jG0mrxyLraag07r8TKF9Cto8Dhp5ZTX-_yRvcsytsXHUEBUjmf-vAo5yGd4EalC54Bd1RALxSWRbVqcWmBH47MMBWibb7-NuKW3QlTwE91ZmcRSQPc_EjFQaGNEKaeST5e6CNYTnTtREgBmdNEM4EyiWAGKL5I3Q3Utei3M" />
+          </div>
+          <div class="flex-1 opacity-80">
+            <h4 class="font-body-md text-body-md text-on-surface">Ana Oliveira</h4>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Aviso: Faltará hoje</p>
+          </div>
+          <div class="shrink-0 flex items-center justify-center w-6 h-6 rounded border-2 border-outline-variant">
+          </div>
+        </label>
+      </div>
+    </section>
+  </main>
+  <!-- Floating Action Area (Above Nav) -->
+  <div
+    class="fixed bottom-[72px] left-0 w-full px-margin-mobile py-md bg-gradient-to-t from-background via-background to-transparent pointer-events-none z-40 max-w-2xl mx-auto right-0">
+    <button
+      class="pointer-events-auto w-full bg-primary text-on-primary font-body-lg text-body-lg font-bold py-4 rounded-full shadow-lg flex items-center justify-center gap-sm hover:opacity-90 active:scale-[0.98] transition-all">
+      <span class="material-symbols-outlined" data-icon="route">route</span>
+      Gerar Rota Segura
+    </button>
+  </div>
+  <!-- BottomNavBar -->
+  <nav
+    class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,27,46,0.08)] rounded-t-xl">
+    <button
+      class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all">
+      <span class="material-symbols-outlined" data-icon="group">group</span>
+      <span class="font-label-sm text-label-sm mt-1">Gestão</span>
+    </button>
+    <button
+      class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1 hover:bg-surface-container-high transition-all scale-90 duration-150 ease-in-out">
+      <span class="material-symbols-outlined" data-icon="fact_check" data-weight="fill"
+        style="font-variation-settings: 'FILL' 1;">fact_check</span>
+      <span class="font-label-sm text-label-sm mt-1">Presença</span>
+    </button>
+    <button
+      class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all">
+      <span class="material-symbols-outlined" data-icon="route">route</span>
+      <span class="font-label-sm text-label-sm mt-1">Rota</span>
+    </button>
+  </nav>
+</body>
+
+</html>
+
+<!-- Presença - Rota Segura -->
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-width=1.0" name="viewport" />
+  <title>Rota Segura - Gestão</title>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#7073ff",
+            "surface-container": "#eceef0",
+            "tertiary": "#000000",
+            "primary-fixed": "#dae2fd",
+            "surface-container-highest": "#e0e3e5",
+            "primary": "#000000",
+            "on-secondary-fixed-variant": "#005236",
+            "outline": "#76777d",
+            "surface-container-low": "#f2f4f6",
+            "secondary-fixed": "#6ffbbe",
+            "primary-fixed-dim": "#bec6e0",
+            "primary-container": "#131b2e",
+            "secondary": "#006c49",
+            "inverse-surface": "#2d3133",
+            "tertiary-fixed": "#e1e0ff",
+            "on-secondary-fixed": "#002113",
+            "surface-bright": "#f7f9fb",
+            "on-primary": "#ffffff",
+            "on-surface": "#191c1e",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#c0c1ff",
+            "surface": "#f7f9fb",
+            "secondary-fixed-dim": "#4edea3",
+            "secondary-container": "#6cf8bb",
+            "on-background": "#191c1e",
+            "background": "#f7f9fb",
+            "inverse-primary": "#bec6e0",
+            "surface-dim": "#d8dadc",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "on-primary-container": "#7c839b",
+            "on-tertiary-fixed": "#07006c",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c6c6cd",
+            "on-primary-fixed-variant": "#3f465c",
+            "error-container": "#ffdad6",
+            "surface-tint": "#565e74",
+            "on-secondary-container": "#00714d",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "on-surface-variant": "#45464d",
+            "surface-variant": "#e0e3e5",
+            "tertiary-container": "#07006c",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "16px",
+            "md": "16px",
+            "margin-mobile": "20px",
+            "xl": "32px",
+            "margin-desktop": "40px",
+            "lg": "24px",
+            "xs": "4px",
+            "base": "8px",
+            "sm": "12px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background pb-24 md:pb-8 min-h-screen">
+  <!-- TopAppBar -->
+  <header
+    class="docked full-width top-0 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-margin-mobile py-base z-40 sticky">
+    <div class="flex items-center gap-sm">
+      <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+        <img alt="Foto do Perfil do Motorista" class="w-full h-full object-cover"
+          data-alt="A professional corporate portrait of a middle-aged man smiling warmly. He is wearing a crisp light blue button-down shirt. The lighting is soft and natural, emphasizing a trustworthy and approachable demeanor. The background is a clean, neutral bright white studio setting matching a modern light-mode UI aesthetic. The overall mood is reliable and protective."
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqAVp0Ig0Mv0Ji2ctd48cryITxHuRrUT4ky-vKDNvEQeIZQ1cf7J3ob4V2jrG_py_7NAk-ib3N5GSGhdwQUob-E87lb1tcAmhCBbjajzpyvBg0yoFQ8nLPdHuviVRLaF1QCoVsOrzHPt2_TgnfKBUeGkfBRODbvxpxPtNSNcVER2vKaNzRzeZF2vWUtDQJTyhSKJwVCBy5NJyNPswgMg2XRrEldN9TvZAGgzZ2V4EY1-QXejgM_yp424IecKX7YmUPOsPGXeLzt5g" />
+      </div>
+      <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Rota Segura</h1>
+    </div>
+    <button class="p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
+      <span class="material-symbols-outlined text-2xl">notifications</span>
+    </button>
+  </header>
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-xl">
+    <!-- Section: Casal Responsável -->
+    <section class="space-y-md">
+      <div class="flex justify-between items-center">
+        <h2 class="font-headline-md text-headline-md text-on-surface">Casal Responsável</h2>
+        <button
+          class="flex items-center gap-xs bg-primary text-on-primary font-label-md text-label-md px-sm py-base rounded-full hover:opacity-80 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          Adicionar
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <!-- Parent Card 1 -->
+        <div
+          class="bg-surface rounded-xl p-md flex items-center gap-md border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-14 h-14 rounded-full overflow-hidden shrink-0">
+            <img class="w-full h-full object-cover"
+              data-alt="A professional corporate portrait of a middle-aged man smiling warmly. He is wearing a crisp light blue button-down shirt. The lighting is soft and natural, emphasizing a trustworthy and approachable demeanor. The background is a clean, neutral bright white studio setting matching a modern light-mode UI aesthetic. The overall mood is reliable and protective."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLRzweyH0iJbN1zznC_2cNi2Zzg7dMZ1ffjBgnO2qbA3Rcf29_xACYuha1lRyVffIIHFi01K6Uo55EEaksq2oCrHlNjXuvLEWGVc6q0MsUylmLklSFMis4TP_zAEPEQiwNREZDNL7LnFXAMdmFUNXdJGohcht3SR6rfLCo6zZFJf686YFBv7QQhK2PWcYlAhDa7eq7qhEceNm7MFuEMznR-Lu7HXAGJUywjAccglaE-R23YdMaLXhuPv8MC0vipq866-Hp_JCiPBs" />
+          </div>
+          <div class="flex-grow">
+            <h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Roberto Silva</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Pai Principal</p>
+          </div>
+          <button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+        <!-- Parent Card 2 -->
+        <div
+          class="bg-surface rounded-xl p-md flex items-center gap-md border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-14 h-14 rounded-full overflow-hidden shrink-0">
+            <img class="w-full h-full object-cover"
+              data-alt="A high-quality studio headshot of a smiling middle-aged woman with shoulder-length brown hair. She wears a modern, elegant grey blouse. The lighting is high-key and flattering, creating a bright and welcoming atmosphere. The background is completely white, seamlessly integrating with a minimalist, contemporary digital interface design. The mood conveys warmth and security."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEpwyFiC52zOPe3sUSsUXP4dijcvt757n6T7SPEq-PLhY4DCSZUqyCTkD5otH15_IGKSWIxOXLEzDvvl-ae2pDy5UYG3gkRjF-tiXHEG0I8SXQvQCnJUPD29FC_hFIGE0YNezf4SRPlsXhkb73e5fDwC6uerVElET3Rmy_KzxSorYHHDLj9VIJu-EHRo7xk8j-MiUrtNv1LEssgt2Rld0lfeg0RGZC9wyox8gUYHhxE2Ic4iuYOEHqGCZqxHgaXV9Ak05QQjtUfXI" />
+          </div>
+          <div class="flex-grow">
+            <h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Ana Silva</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Mãe</p>
+          </div>
+          <button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Section: Adolescentes Cadastrados -->
+    <section class="space-y-md">
+      <div class="flex justify-between items-center">
+        <h2 class="font-headline-md text-headline-md text-on-surface">Adolescentes Cadastrados</h2>
+        <button
+          class="flex items-center gap-xs bg-primary text-on-primary font-label-md text-label-md px-sm py-base rounded-full hover:opacity-80 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          Adicionar
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+        <!-- Teen Card 1 -->
+        <div
+          class="bg-surface rounded-xl p-md flex flex-col gap-sm border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-sm">
+              <div class="w-12 h-12 rounded-full overflow-hidden shrink-0 ring-2 ring-secondary-container">
+                <img class="w-full h-full object-cover"
+                  data-alt="A lively portrait of a teenage boy smiling confidently. He is wearing a casual, stylish navy blue t-shirt. The lighting is bright and energetic, capturing a youthful spirit. The background is a pure, clean white to fit perfectly within a sleek, modern app UI design. The overall aesthetic is fresh, optimistic, and highly legible."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfs5BXnTA45zS9uzhlCbBzaY8Gb-nGL6bihOL7Zds6VQQY6YmSvd2bmf-oJcaa22axI-6XQs57JaK0h395RL3ij-KD27a8laWp_i5R_LX9UAnEP0hoG4qtb-QCgEoLiGc2Q6GjTBEPmNsG2YGe-PAd-NW7ga9XFBuugJ2v0S_7A_1SyvudmiDnny_LfdmjbrQJJ2ydwrupjNJcug5wlyIvIdY7dPLwggOEXHzH6l6DgL-aIpZmfzqe7_u6UKnpS6wVRO2cIc9Iq_Y" />
+              </div>
+              <div>
+                <h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Lucas Silva</h3>
+                <span
+                  class="inline-flex items-center bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full mt-1">
+                  Seguro
+                </span>
+              </div>
+            </div>
+            <button class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[20px]">edit</span>
+            </button>
+          </div>
+          <div class="pt-sm border-t border-outline-variant/30 flex items-start gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] mt-0.5">location_on</span>
+            <p class="font-body-md text-body-md">Rua das Flores, 123 - Apto 45. Centro, São Paulo - SP</p>
+          </div>
+        </div>
+        <!-- Teen Card 2 -->
+        <div
+          class="bg-surface rounded-xl p-md flex flex-col gap-sm border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-sm">
+              <div class="w-12 h-12 rounded-full overflow-hidden shrink-0 ring-2 ring-surface-variant">
+                <img class="w-full h-full object-cover"
+                  data-alt="A cheerful portrait of a teenage girl with long wavy hair, smiling naturally. She is wearing a bright yellow casual top. The photography style is modern and vibrant, with soft even lighting that eliminates harsh shadows. Set against a pure white background to maintain a clean, corporate light-mode design system look. The feeling is safe and upbeat."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg9uNu2vXrROfwQX1j-_CSwwcbyqQMU8aoioSfFLyR0ViAuLanLqw-SYKDz_8ZNzYbzmNNR2whrNw9gvCBCToi1VOUBOk37TznDpFVIT8vBULMZOp4xtZ-KmddwNIe5Az4OVV6AexZV8qOUdyf_ayBItqSrXHH-RWizkUJ1GHxS-h5e7TeOphdvXSYBCS5xEzzEw2_fi3YC3STRBjVOLc5JpiXP6br23CMlF3lUM5ZB7OrbudcZvizmUsEcLyuCW6p8fUGM1joaFQ" />
+              </div>
+              <div>
+                <h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Mariana Silva</h3>
+                <span
+                  class="inline-flex items-center bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded-full mt-1">
+                  Offline
+                </span>
+              </div>
+            </div>
+            <button class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[20px]">edit</span>
+            </button>
+          </div>
+          <div class="pt-sm border-t border-outline-variant/30 flex items-start gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] mt-0.5">location_on</span>
+            <p class="font-body-md text-body-md">Av. Paulista, 1000. Bela Vista, São Paulo - SP</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Section: Veículos -->
+    <section class="space-y-md">
+      <div class="flex justify-between items-center">
+        <h2 class="font-headline-md text-headline-md text-on-surface">Veículos Cadastrados</h2>
+        <button
+          class="flex items-center gap-xs bg-primary text-on-primary font-label-md text-label-md px-sm py-base rounded-full hover:opacity-80 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          Adicionar
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+        <!-- Vehicle Card 1 -->
+        <div
+          class="bg-surface rounded-xl p-md flex items-center justify-between border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-sm">
+            <div
+              class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-on-surface-variant">
+              <span class="material-symbols-outlined text-[28px]">directions_car</span>
+            </div>
+            <div>
+              <h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Honda Civic Preto</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant font-mono mt-0.5">ABC-1234</p>
+            </div>
+          </div>
+          <button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+        <!-- Vehicle Card 2 -->
+        <div
+          class="bg-surface rounded-xl p-md flex items-center justify-between border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-sm">
+            <div
+              class="w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-on-surface-variant">
+              <span class="material-symbols-outlined text-[28px]">directions_car</span>
+            </div>
+            <div>
+              <h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Jeep Compass Branco</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant font-mono mt-0.5">XYZ-9876</p>
+            </div>
+          </div>
+          <button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- BottomNavBar (Mobile Only) -->
+  <nav
+    class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,27,46,0.08)] rounded-t-xl">
+    <!-- Active: Gestão -->
+    <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1 scale-90 duration-150 ease-in-out"
+      href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+      <span class="font-label-sm text-label-sm mt-1">Gestão</span>
+    </a>
+    <!-- Inactive: Presença -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all"
+      href="#">
+      <span class="material-symbols-outlined">fact_check</span>
+      <span class="font-label-sm text-label-sm mt-1">Presença</span>
+    </a>
+    <!-- Inactive: Rota -->
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all"
+      href="#">
+      <span class="material-symbols-outlined">route</span>
+      <span class="font-label-sm text-label-sm mt-1">Rota</span>
+    </a>
+  </nav>
+</body>
+
+</html>
+
+<!-- Gestão - Rota Segura -->
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Plano de Rota Otimizada - Rota Segura</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#7073ff",
+            "surface-container": "#eceef0",
+            "tertiary": "#000000",
+            "primary-fixed": "#dae2fd",
+            "surface-container-highest": "#e0e3e5",
+            "primary": "#000000",
+            "on-secondary-fixed-variant": "#005236",
+            "outline": "#76777d",
+            "surface-container-low": "#f2f4f6",
+            "secondary-fixed": "#6ffbbe",
+            "primary-fixed-dim": "#bec6e0",
+            "primary-container": "#131b2e",
+            "secondary": "#006c49",
+            "inverse-surface": "#2d3133",
+            "tertiary-fixed": "#e1e0ff",
+            "on-secondary-fixed": "#002113",
+            "surface-bright": "#f7f9fb",
+            "on-primary": "#ffffff",
+            "on-surface": "#191c1e",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#c0c1ff",
+            "surface": "#f7f9fb",
+            "secondary-fixed-dim": "#4edea3",
+            "secondary-container": "#6cf8bb",
+            "on-background": "#191c1e",
+            "background": "#f7f9fb",
+            "inverse-primary": "#bec6e0",
+            "surface-dim": "#d8dadc",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "on-primary-container": "#7c839b",
+            "on-tertiary-fixed": "#07006c",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c6c6cd",
+            "on-primary-fixed-variant": "#3f465c",
+            "error-container": "#ffdad6",
+            "surface-tint": "#565e74",
+            "on-secondary-container": "#00714d",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "on-surface-variant": "#45464d",
+            "surface-variant": "#e0e3e5",
+            "tertiary-container": "#07006c",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "16px",
+            "md": "16px",
+            "margin-mobile": "20px",
+            "xl": "32px",
+            "margin-desktop": "40px",
+            "lg": "24px",
+            "xs": "4px",
+            "base": "8px",
+            "sm": "12px"
+          },
+          "fontFamily": {
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-md">
+  <!-- TopAppBar -->
+  <header
+    class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center w-full px-margin-mobile py-base docked full-width top-0 sticky z-50">
+    <div class="flex items-center gap-sm">
+      <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+        <img alt="Foto do Perfil do Motorista" class="w-full h-full object-cover"
+          data-alt="A close up portrait of a professional driver, looking confident and reliable. The lighting is soft and natural, emphasizing a modern corporate aesthetic with high-key whites and deep blacks. The background is a slightly blurred out premium vehicle interior."
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGICc5TPGEk9U2PovVx8hCUPFLrWEqKmMsc2EEKDolwQ1JpDFAzsV2tdwbGOQxlmYJwKctt3Oa9T0K2rT-DjoshocpeNFPGzd-kCz4P9hppJ_Rp1PFM3w8UunB4Ie3nuYgiSLRLShYq19M8guWuVtWPLDYPiU_-VI2t962FeHddwbH67gt2Oxm4eS1IPX1dCwGQxIskf3PfOrUDOj0HM37p3vr94LiXrI97rb6nK1oAVYEWexd1hJFhdHhoU4_zAliCOlDiR-LfLc" />
+      </div>
+      <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-inverse-primary">
+        Rota Segura</h1>
+    </div>
+    <button
+      class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:opacity-80 active:scale-95">
+      <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+    </button>
+  </header>
+  <main class="px-margin-mobile md:px-margin-desktop py-lg max-w-5xl mx-auto space-y-lg">
+    <!-- Header Section -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary mb-xs">Plano de Rota Otimizada</h2>
+        <p class="font-body-md text-on-surface-variant">Carro 01 - Rota Escolar Manhã</p>
+      </div>
+      <div class="flex gap-sm">
+        <button
+          class="bg-surface-container px-4 py-2 rounded-lg font-label-md text-label-md text-primary flex items-center gap-2 hover:bg-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-[18px]">edit</span> Editar
+        </button>
+        <button
+          class="bg-primary px-4 py-2 rounded-lg font-label-md text-label-md text-on-primary flex items-center gap-2 hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]">play_arrow</span> Iniciar Rota
+        </button>
+      </div>
+    </div>
+    <!-- Summary Grid (Bento Style) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+      <!-- Map Card -->
+      <div class="md:col-span-2 rounded-xl overflow-hidden shadow-sm border border-surface-variant relative h-[240px]">
+        <img alt="Mapa da Rota" class="w-full h-full object-cover"
+          data-alt="A clean, minimalist 3D rendering of a city map from a top-down perspective, showing a highlighted optimal route line in deep black. The map style is modern, using off-whites and light grays for streets and buildings, fitting a high-end corporate application. Subtle ambient shadows give depth to the blocks."
+          data-location="São Paulo"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLPP32YpX9bsU8p0wxiZUQYghJHlDSyh-V9f09ASud9vslrVLAQS-9dtpO8s21Vyj9WLWC8Hxwz-K9byjViotMV79-hrfhHafjCqmVs0X8ANbaKxBj27dw_fnZ8CUZKLVf-1G6Fl7hdaQqiEJZbgUZVf2-Rzv52IlqA6M_dHoRp5KQ87gazx96BNwYgiwjiuKX7vqultVrXahUYP-f-IOnSKUqKQZ-84W_7-68NCFeQGx9hGaqGgL8LRfmRUq_D2j4h4ZhjVIn7k4" />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent p-md flex flex-col justify-end">
+          <div
+            class="bg-surface/90 backdrop-blur-sm rounded-lg p-sm inline-flex items-center gap-sm shadow-md max-w-max">
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+              <span class="material-symbols-outlined text-[16px]">directions_car</span>
+            </div>
+            <div>
+              <p class="font-label-sm text-label-sm text-on-surface-variant">Motorista</p>
+              <p class="font-label-md text-label-md text-primary">Carlos Silva</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Stats Card -->
+      <div
+        class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md flex flex-col justify-between shadow-sm">
+        <div>
+          <h3 class="font-label-md text-label-md text-on-surface-variant mb-4">Resumo da Viagem</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-[20px]">schedule</span>
+                <span class="font-body-md">Tempo Estimado</span>
+              </div>
+              <span class="font-headline-md text-headline-md">45m</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-[20px]">route</span>
+                <span class="font-body-md">Distância</span>
+              </div>
+              <span class="font-headline-md text-headline-md">12km</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-surface-variant">
+          <div class="flex items-center justify-between">
+            <span class="font-label-md text-label-md text-on-surface-variant">Custo Estimado</span>
+            <span class="font-headline-md text-headline-md text-secondary">R$ 38,50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Security Alerts -->
+    <div class="bg-error-container rounded-xl p-md flex items-start gap-md border border-error/20">
+      <span class="material-symbols-outlined text-error text-[24px]">warning</span>
+      <div>
+        <h4 class="font-label-md text-label-md text-error mb-1">Avisos de Segurança Ativos</h4>
+        <ul class="font-body-md text-on-error-container list-disc list-inside space-y-1">
+          <li>Retorno à base necessário após a última parada.</li>
+          <li>Atenção: Trânsito intenso reportado na Av. Paulista (Atraso estimado: +5m).</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Itinerary Timeline -->
+    <div>
+      <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-md">Itinerário</h3>
+      <div class="space-y-sm">
+        <!-- Stop 1 -->
+        <div
+          class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+          <div class="flex items-start gap-md">
+            <div class="flex flex-col items-center min-w-[60px]">
+              <span class="font-headline-md text-headline-md text-primary">07:15</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Partida</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px]">location_on</span>
+                <h4 class="font-label-md text-label-md text-primary">Ponto de Encontro Central</h4>
+              </div>
+              <div class="bg-surface-container-low rounded-lg p-sm mt-2 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex -space-x-2">
+                    <div
+                      class="w-8 h-8 rounded-full bg-primary-fixed border-2 border-surface flex items-center justify-center font-label-sm text-on-primary-fixed">
+                      LM</div>
+                    <div
+                      class="w-8 h-8 rounded-full bg-secondary-container border-2 border-surface flex items-center justify-center font-label-sm text-on-secondary-container">
+                      JP</div>
+                    <div
+                      class="w-8 h-8 rounded-full bg-tertiary-fixed border-2 border-surface flex items-center justify-center font-label-sm text-on-tertiary-fixed">
+                      AC</div>
+                  </div>
+                  <span class="font-body-md text-on-surface-variant">3 alunos embarcam</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Stop 2 -->
+        <div
+          class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-outline-variant"></div>
+          <div class="flex items-start gap-md">
+            <div class="flex flex-col items-center min-w-[60px]">
+              <span class="font-headline-md text-headline-md text-primary">07:35</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Chegada</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px]">school</span>
+                <h4 class="font-label-md text-label-md text-primary">Colégio Objetivo - Unidade Norte
+                </h4>
+              </div>
+              <div class="flex gap-2 mb-3">
+                <span
+                  class="bg-error-container text-error px-2 py-1 rounded font-label-sm text-label-sm inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">warning</span> Desembarque Duplo
+                </span>
+              </div>
+              <div class="bg-surface-container-low rounded-lg p-sm flex flex-col gap-2">
+                <div class="flex items-center justify-between p-2 bg-surface rounded border border-surface-variant">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-label-sm text-on-primary-fixed">
+                      LM</div>
+                    <span class="font-body-md text-primary">Lucas M.</span>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Desembarque</span>
+                </div>
+                <div class="flex items-center justify-between p-2 bg-surface rounded border border-surface-variant">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-label-sm text-on-secondary-container">
+                      JP</div>
+                    <span class="font-body-md text-primary">Julia P.</span>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Desembarque</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Stop 3 -->
+        <div
+          class="bg-surface-container-lowest border border-surface-variant rounded-xl p-md shadow-sm relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-outline-variant"></div>
+          <div class="flex items-start gap-md">
+            <div class="flex flex-col items-center min-w-[60px]">
+              <span class="font-headline-md text-headline-md text-primary">08:00</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Chegada</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px]">school</span>
+                <h4 class="font-label-md text-label-md text-primary">Escola Internacional</h4>
+              </div>
+              <div class="bg-surface-container-low rounded-lg p-sm mt-2 flex flex-col gap-2">
+                <div class="flex items-center justify-between p-2 bg-surface rounded border border-surface-variant">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center font-label-sm text-on-tertiary-fixed">
+                      AC</div>
+                    <span class="font-body-md text-primary">Amanda C.</span>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Desembarque</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Base Return -->
+        <div
+          class="bg-surface-container border border-surface-variant border-dashed rounded-xl p-md relative overflow-hidden opacity-70">
+          <div class="flex items-start gap-md">
+            <div class="flex flex-col items-center min-w-[60px]">
+              <span class="font-headline-md text-headline-md text-on-surface-variant">08:20</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px]">local_parking</span>
+                <h4 class="font-label-md text-label-md text-on-surface-variant">Retorno à Base (Garagem
+                  Central)</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- BottomNavBar -->
+  <nav
+    class="bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_12px_rgba(0,27,46,0.08)] docked full-width bottom-0 rounded-t-xl fixed left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe md:hidden">
+    <button
+      class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-all">
+      <span class="material-symbols-outlined mb-1" data-icon="group">group</span>
+      <span class="font-label-sm text-label-sm">Gestão</span>
+    </button>
+    <button
+      class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:bg-surface-container-high dark:hover:bg-surface-variant rounded-full transition-all">
+      <span class="material-symbols-outlined mb-1" data-icon="fact_check">fact_check</span>
+      <span class="font-label-sm text-label-sm">Presença</span>
+    </button>
+    <button
+      class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-5 py-1 scale-90 duration-150 ease-in-out hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all">
+      <span class="material-symbols-outlined mb-1" data-icon="route">route</span>
+      <span class="font-label-sm text-label-sm">Rota</span>
+    </button>
+  </nav>
+</body>
+
+</html>
+
+<!-- Plano de Rota - Rota Segura -->
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Rota Segura - Confirmação de Desembarque</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d8dadc",
+            "surface": "#f7f9fb",
+            "on-primary-fixed-variant": "#3f465c",
+            "primary-fixed": "#dae2fd",
+            "on-surface-variant": "#45464d",
+            "on-secondary-container": "#00714d",
+            "surface-variant": "#e0e3e5",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed-dim": "#bec6e0",
+            "surface-bright": "#f7f9fb",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed": "#002113",
+            "outline-variant": "#c6c6cd",
+            "surface-tint": "#565e74",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#e1e0ff",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#131b2e",
+            "background": "#f7f9fb",
+            "on-primary-container": "#7c839b",
+            "surface-container": "#eceef0",
+            "secondary-container": "#6cf8bb",
+            "on-tertiary-fixed-variant": "#2f2ebe",
+            "primary": "#000000",
+            "on-tertiary-fixed": "#07006c",
+            "secondary-fixed-dim": "#4edea3",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#7073ff",
+            "inverse-primary": "#bec6e0",
+            "on-surface": "#191c1e",
+            "outline": "#76777d",
+            "surface-container-high": "#e6e8ea",
+            "tertiary-container": "#07006c",
+            "secondary-fixed": "#6ffbbe",
+            "surface-container-low": "#f2f4f6",
+            "secondary": "#006c49",
+            "tertiary": "#000000",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "on-secondary-fixed-variant": "#005236",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-fixed-dim": "#c0c1ff",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "base": "8px",
+            "md": "16px",
+            "margin-mobile": "20px",
+            "gutter": "16px",
+            "sm": "12px",
+            "xl": "32px",
+            "margin-desktop": "40px",
+            "xs": "4px",
+            "lg": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased pb-[80px]">
+  <!-- TopAppBar Shared Component -->
+  <header
+    class="bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-margin-mobile py-base sticky top-0 z-50">
+    <div class="flex items-center gap-sm hover:bg-surface-container transition-colors rounded-full p-xs">
+      <img alt="Foto do Perfil do Motorista" class="w-10 h-10 rounded-full object-cover border border-outline-variant"
+        data-alt="A professional headshot of a middle-aged male driver in a crisp white shirt, smiling warmly against a bright, modern corporate background. The lighting is soft and even, suggesting a secure and trustworthy service. Light mode aesthetic with high clarity."
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKpC0qdEA5IqvmUGG6QOYGk6pCbgOxZNet8INZdQKJZGH8UOmcmkb-XdP8YRP1EszyKeHsCQR7fWVzw6ek9nR8ivcyC-QFiZFO-z_7W1Q6P3BX7XzOZUgyXftKS9xplUbxXqxWCewJRWTH4UHJXiNJ1TB7BekscB8dVWY16ZkvLqaArev2UgYFbcDJ_C6mkEZMGxR-3qUDhK1EWZfCGoU9pNapq8KDdtR6MmsYusR3sYQgw1AvvX1NSVOzPMgEIrgAEu7n_tnaoEI" />
+    </div>
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Rota Segura</h1>
+    <button
+      class="hover:bg-surface-container transition-colors rounded-full p-sm flex items-center justify-center opacity-80 scale-95 transition-all">
+      <span class="material-symbols-outlined text-primary text-[24px]">notifications</span>
+    </button>
+  </header>
+  <!-- Main Content -->
+  <main class="flex-grow px-margin-mobile py-lg flex flex-col gap-lg">
+    <!-- Location Bento Card -->
+    <section
+      class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-surface-variant flex items-start gap-md relative overflow-hidden">
+      <div
+        class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed opacity-20 rounded-bl-full -mr-8 -mt-8 pointer-events-none">
+      </div>
+      <div class="bg-primary-container text-on-primary-container p-sm rounded-lg flex-shrink-0">
+        <span class="material-symbols-outlined text-[28px]"
+          style="font-variation-settings: 'FILL' 1;">location_on</span>
+      </div>
+      <div>
+        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-xs">Ponto de
+          Desembarque Atual</p>
+        <h2 class="font-headline-md text-headline-md text-primary">Colégio Objetivo</h2>
+        <div class="flex items-center gap-xs mt-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]">schedule</span>
+          <span class="font-body-md text-body-md text-sm">Chegada registrada às 07:45</span>
+        </div>
+      </div>
+    </section>
+    <!-- Safety Rule Reminder -->
+    <section
+      class="bg-error-container text-on-error-container rounded-lg p-sm flex items-center gap-sm shadow-sm border border-error/20">
+      <span class="material-symbols-outlined text-error text-[24px]"
+        style="font-variation-settings: 'FILL' 1;">warning</span>
+      <p class="font-label-md text-label-md"><strong>Atenção:</strong> Nunca permita que 1 adulto permaneça
+        sozinho com apenas 1 adolescente no veículo.</p>
+    </section>
+    <!-- Passengers List -->
+    <section class="flex flex-col gap-sm">
+      <h3 class="font-headline-md text-headline-md text-primary mb-xs">Desembarcando (2)</h3>
+      <div class="grid grid-cols-1 gap-sm">
+        <!-- Passenger Card 1 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl p-sm shadow-sm border border-surface-variant flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+          <div class="flex items-center gap-md">
+            <div class="relative">
+              <img alt="Lucas Silva" class="w-12 h-12 rounded-full object-cover border-2 border-surface"
+                data-alt="A bright, cheerful portrait of a teenage boy with short dark hair, wearing a clean school uniform. The background is a soft, blurred modern architectural setting. High-key lighting emphasizing a safe, premium monitoring service aesthetic."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv93Xe9jGke8pKDUG1VSVOGSWvdKDaDxUAnCVKh4uiFzB4Owu8nCRP5f2klOKSZIWjUVaTUaGSNAR7CUptsCG7aJwD3HFmMP69jIqtP9jFobYslUn9sdwEzx2ODZKl-OSOdKshz4d4t0HYzDGUouZFUrV0uiTo23FdekvXDd3O0uDw4XRNZCTvtEXchx3_b_UIBkd44hAez-0Y5sQr6tV5P0WOqz-NBjc3ZOXb2DoIvaiVlp9AvGdXJRqCoIorvq4Mu2qigk9a4GM" />
+              <div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-surface">
+              </div>
+            </div>
+            <div>
+              <p class="font-label-md text-label-md text-on-surface font-semibold">Lucas Silva</p>
+              <p class="font-body-md text-body-md text-sm text-on-surface-variant">Turma 9º Ano B</p>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center bg-surface">
+            <!-- Empty circle waiting for confirmation logic -->
+          </div>
+        </div>
+        <!-- Passenger Card 2 -->
+        <div
+          class="bg-surface-container-lowest rounded-xl p-sm shadow-sm border border-surface-variant flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+          <div class="flex items-center gap-md">
+            <div class="relative">
+              <img alt="Mariana Silva" class="w-12 h-12 rounded-full object-cover border-2 border-surface"
+                data-alt="A professional, clear photo of a teenage girl with long brown hair, smiling subtly. She is wearing a dark blue school uniform polo. The lighting is crisp and natural, fitting a high-end corporate mobile app interface in light mode."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuATaw1PKt7K9uHPChJkqBDKVl_k7MYbklVEcEAU1PNJBKx_WF41iCt7ZbI2Wi2e4gqddlked-Dqnj-fdlK_fi4xiY7PAYrWzARdW5mwqggPoK28Wznosz_bAX3p2ZGAl3JJeIb9v7VB66jhf134_rH8yrQMB_IFrUQdH-ZaLgnSHMOn5ggGC9IR9DyOJ4BxQ4GnKD5aFp_fjsKdXMMtykIA_jfEBDB8c4GUM4ZFVyR0nqF_g55V0KPf_srnTbFCP0plUZnN752lJL4" />
+              <div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-surface">
+              </div>
+            </div>
+            <div>
+              <p class="font-label-md text-label-md text-on-surface font-semibold">Mariana Silva</p>
+              <p class="font-body-md text-body-md text-sm text-on-surface-variant">Turma 1º Ano Ensino
+                Médio</p>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-full border-2 border-outline-variant flex items-center justify-center bg-surface">
+            <!-- Empty circle waiting for confirmation logic -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Actions -->
+    <section class="mt-auto pt-lg flex flex-col gap-sm">
+      <button
+        class="w-full bg-secondary text-on-secondary rounded-full py-md font-label-md text-label-md font-bold shadow-lg flex justify-center items-center gap-sm hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+        Confirmar Desembarque
+      </button>
+      <button
+        class="w-full bg-transparent text-error rounded-full py-sm font-label-md text-label-md flex justify-center items-center gap-xs hover:bg-error-container/50 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">report</span>
+        Reportar Intercorrência
+      </button>
+    </section>
+  </main>
+  <!-- BottomNavBar Shared Component -->
+  <nav
+    class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,27,46,0.08)] rounded-t-xl">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all"
+      href="#">
+      <span class="material-symbols-outlined">group</span>
+      <span class="font-label-sm text-label-sm mt-xs">Gestão</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high rounded-full transition-all"
+      href="#">
+      <span class="material-symbols-outlined">fact_check</span>
+      <span class="font-label-sm text-label-sm mt-xs">Presença</span>
+    </a>
+    <!-- Active Tab: Rota -->
+    <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1 scale-90 duration-150 ease-in-out"
+      href="#">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">route</span>
+      <span class="font-label-sm text-label-sm font-bold mt-xs">Rota</span>
+    </a>
+  </nav>
+</body>
+
+</html>
